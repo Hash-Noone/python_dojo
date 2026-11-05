@@ -18,5 +18,10 @@ def sum_list(numbers: list[int | float], index: int = 0) -> int | float:
     Raises:
         TypeError: If numbers is not a list.
     """
-    # TODO: Implement validation, base case, and index-based recursive step
-    pass
+    if index == len(numbers):
+        return 0
+    if not isinstance(numbers[index], (int,float)):
+        raise TypeError("number is not an integer.")
+    if not isinstance(numbers, list):
+        raise TypeError("If n is not an integer.")
+    return numbers[index] + sum_list(numbers, index + 1)

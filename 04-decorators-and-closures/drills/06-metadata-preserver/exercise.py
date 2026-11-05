@@ -10,4 +10,7 @@ def logged(func: callable) -> callable:
     Decorator preserving original function metadata.
     """
     # TODO: Implement wrapper using @wraps(func)
-    pass
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        return func(*args, **kwargs)
+    return wrapper

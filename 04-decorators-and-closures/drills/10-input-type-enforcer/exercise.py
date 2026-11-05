@@ -10,4 +10,13 @@ def enforce_types(*expected_types) -> callable:
     Parametric decorator enforcing types of positional arguments.
     """
     # TODO: Implement type enforcement decorator
-    pass
+    def decorator(func: callable) -> callable:
+        @wraps(func)
+        def wrapper(*args):
+            for arg, expected_type in zip((args),(expected_types)):
+                if type(arg) != expected_type:
+                    raise TypeError
+            return func(*args)
+        return wrapper
+    return decorator
+

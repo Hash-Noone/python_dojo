@@ -10,4 +10,16 @@ def retry(max_attempts: int = 3, exceptions: tuple = (Exception,)) -> callable:
     Parametric decorator retrying execution up to max_attempts on caught exceptions.
     """
     # TODO: Implement retry loop
-    pass
+    def forward_result(func: callable) -> callable:
+        @wraps(func)
+        def wrapper(*args,**kwargs):
+            attempts = 1
+            while True:
+                try:
+                    return func(*args,**kwargs)
+                except exceptions:
+                    if attempts >= max_attempts:
+                        raise
+                attempts += 1
+        return wrapper
+    return forward_result

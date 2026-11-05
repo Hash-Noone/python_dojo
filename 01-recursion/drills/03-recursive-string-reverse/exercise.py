@@ -17,5 +17,6 @@ def reverse_string(text: str) -> str:
     Raises:
         TypeError: If input is not a string.
     """
-    # TODO: Implement validation, base cases, and head/tail recursive step
-    pass
+    if not isinstance(text, str):
+        raise TypeError("If n is not a string.")
+    return "" if len(text) == 0 else text if len(text) == 1 else reverse_string(text[1:]) + text[0]

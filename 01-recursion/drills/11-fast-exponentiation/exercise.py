@@ -19,5 +19,8 @@ def power(base: int | float, exp: int) -> int | float:
         ZeroDivisionError: If base is 0 and exp < 0.
         TypeError: If exp is not an integer.
     """
-    # TODO: Implement fast binary exponentiation
-    pass
+    if not isinstance(exp, int) or isinstance(exp,bool):
+        raise TypeError
+    if base == 0 and exp < 0:
+        raise ZeroDivisionError
+    return 1 if exp == 0 else base if exp == 1 else 1/power(base,-exp) if exp < 0 else power(base, exp//2) * power(base, exp//2) if exp% 2 == 0 else power(base, exp//2) * power(base, exp//2) * base

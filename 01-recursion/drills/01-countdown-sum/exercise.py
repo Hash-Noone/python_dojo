@@ -22,6 +22,6 @@ def countdown_sum(n: int) -> int:
         - No loops (for / while).
         - No sum(), count(), or comprehensions.
     """
-    # TODO: Implement type validation, base cases, and recursive step
-    pass
-
+    if not isinstance(n, int):
+        raise TypeError("If n is not an integer.")
+    return 1 if n == 1 else 0 if n < 1 else n + countdown_sum(n-2) if n % 2 == 1 else countdown_sum(n-1)

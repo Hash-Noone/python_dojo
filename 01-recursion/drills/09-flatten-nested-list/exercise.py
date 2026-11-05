@@ -18,5 +18,8 @@ def flatten(nested: list, index: int = 0) -> list:
     Raises:
         TypeError: If nested is not a list.
     """
-    # TODO: Implement structural recursion across nested elements
-    pass
+
+    if not isinstance(nested,list):
+        raise TypeError("Input must be a list")
+    
+    return [] if index >= len(nested) else [nested[index]] + flatten(nested, index+1) if not isinstance(nested[index], list) else flatten(nested[index], 0) + flatten(nested, index+1)

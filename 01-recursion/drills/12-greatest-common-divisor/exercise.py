@@ -18,5 +18,6 @@ def gcd(a: int, b: int) -> int:
     Raises:
         TypeError: If arguments are not integers.
     """
-    # TODO: Implement input validation, base cases, and Euclidean recurrence
-    pass
+    if not isinstance(a,int) or not isinstance(b,int) or isinstance(a,bool) or isinstance(b,bool):
+        raise TypeError
+    return abs(a) if b == 0 else gcd(b,a%b)

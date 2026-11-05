@@ -9,4 +9,6 @@ def forward_result(func: callable) -> callable:
     Decorator that guarantees the wrapped function's return value is preserved.
     """
     # TODO: Implement wrapper capturing and returning result
-    pass
+    def wrapper(*args,**kwargs):
+        return func(*args,**kwargs)
+    return wrapper

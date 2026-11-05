@@ -9,4 +9,12 @@ def announce(log_list: list[str]) -> callable:
     Decorator logging DECORATION, BEFORE, and AFTER milestones.
     """
     # TODO: Implement parametric decorator appending to log_list at correct lifecycle phases
-    pass
+    log_list.append("DECORATION")
+    def decorators(func):
+        def wrapper(*args,**kwargs):
+            log_list.append("BEFORE")
+            result = func(*args,**kwargs)
+            log_list.append("AFTER")
+            return result
+        return wrapper
+    return decorators

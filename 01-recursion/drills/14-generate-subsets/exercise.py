@@ -15,5 +15,4 @@ def subsets(nums: list[int], index: int = 0) -> list[list[int]]:
     Returns:
         list[list[int]]: List of all subsets.
     """
-    # TODO: Implement include/exclude binary decision branching
-    pass
+    return [[]] if index == len(nums) else [[nums[index]]+ s for s in subsets(nums, index+1)] + subsets(nums, index+1)

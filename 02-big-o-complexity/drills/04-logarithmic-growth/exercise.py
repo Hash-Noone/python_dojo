@@ -11,5 +11,6 @@ def count_divisions(n: int) -> int:
     Raises:
         ValueError: If n <= 0.
     """
-    # TODO: Implement step-halving loop
-    pass
+    if n <= 0:
+        raise ValueError
+    return 0 if n == 1 else 1 + count_divisions(n//2)

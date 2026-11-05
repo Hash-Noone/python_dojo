@@ -19,5 +19,6 @@ def count_occurrences(items: list, target, index: int = 0) -> int:
     Raises:
         TypeError: If items is not a list.
     """
-    # TODO: Implement validation, base case, and recursive accumulation
-    pass
+    if not isinstance(items, list):
+        raise TypeError("items is not a list.")
+    return 0 if index == len(items) else 1 + count_occurrences(items,target,index+1) if items[index] == target else count_occurrences(items,target,index+1) 

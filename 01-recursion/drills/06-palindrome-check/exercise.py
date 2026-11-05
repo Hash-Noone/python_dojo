@@ -19,5 +19,9 @@ def is_palindrome(text: str, left: int = 0, right: int | None = None) -> bool:
     Raises:
         TypeError: If text is not a string.
     """
-    # TODO: Implement validation, base cases, and two-pointer recursive convergence
-    pass
+
+    if not isinstance(text, str):
+        raise TypeError("Input must be a string")
+    if right is None:
+        right = len(text) -1 
+    return True if left >= right else False if text[right] != text[left] else is_palindrome(text,left+1,right-1)

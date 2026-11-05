@@ -11,8 +11,9 @@ def get_extremes_constant(nums: list) -> tuple:
     Raises:
         ValueError: If nums is empty.
     """
-    # TODO: Implement O(1) index access
-    pass
+    if not nums:
+        raise ValueError("nums cannot be empty")
+    return nums[0], nums[-1]
 
 
 def get_extremes_linear(nums: list) -> tuple:
@@ -21,6 +22,8 @@ def get_extremes_linear(nums: list) -> tuple:
 
     Raises:
         ValueError: If nums is empty.
-    """
-    # TODO: Implement O(n) sequential extraction
-    pass
+        """
+    if not nums:
+        raise ValueError("nums cannot be empty")
+
+    return nums[0], nums[-1]

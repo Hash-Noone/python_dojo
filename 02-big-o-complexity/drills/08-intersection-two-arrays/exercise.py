@@ -9,4 +9,4 @@ def intersection(a: list, b: list) -> list:
     Returns unique elements present in both a and b in O(len(a) + len(b)) time.
     """
     # TODO: Implement O(m + n) set-based intersection
-    pass
+    return list(set(a).intersection(set(b)))

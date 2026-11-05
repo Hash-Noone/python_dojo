@@ -20,5 +20,17 @@ def binary_search(arr: list[int], target: int, low: int = 0, high: int | None = 
     Raises:
         TypeError: If inputs are invalid types.
     """
-    # TODO: Implement validation, base cases, midpoint calculation, and recursive step
-    pass
+    if not isinstance(arr,list) or isinstance(target,bool) or not isinstance(target,int):
+         raise TypeError
+    if not arr:
+         return -1    
+    if high is None:
+         high = len(arr)-1
+    mid = (high + low)//2
+    if arr[mid] == target:
+        return mid
+    if low > high:
+         return -1
+    if arr[mid] > target:
+        return binary_search(arr,target,low,mid-1)
+    return binary_search(arr,target,mid+1,high)

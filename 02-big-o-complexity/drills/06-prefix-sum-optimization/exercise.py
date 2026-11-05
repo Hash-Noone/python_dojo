@@ -10,12 +10,13 @@ class RangeSumQuery:
     """
 
     def __init__(self, nums: list[int]):
-        # TODO: Precompute prefix sums in O(n)
-        pass
+        self.prefix = [0]
+
+        for num in nums:
+            self.prefix.append(self.prefix[-1] + num)
 
     def query(self, left: int, right: int) -> int:
         """
         Returns sum of nums[left:right+1] in strictly O(1) time.
         """
-        # TODO: Calculate range sum using prefix lookup in O(1)
-        pass
+        return self.prefix[right+1] -self.prefix[left] 

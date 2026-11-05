@@ -16,5 +16,16 @@ def pascal(row: int, col: int, memo: dict | None = None) -> int:
     Returns:
         int: The cell value.
     """
-    # TODO: Implement base cases and 2D recurrence with caching
-    pass
+    if col < 0 or col > row: 
+        return 0
+    if col == 0 or row == 0:
+        return 1
+    if row < 0: 
+        raise ValueError
+    if memo is None:
+        memo = {}
+    if (row, col) in memo:
+        return memo[(row,col)]
+    memo[(row,col)] = pascal(row - 1, col - 1, memo) + pascal(row - 1, col, memo)
+    return memo[(row,col)]
+    

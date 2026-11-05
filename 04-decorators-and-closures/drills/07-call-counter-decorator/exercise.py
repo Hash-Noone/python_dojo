@@ -9,5 +9,8 @@ def count_calls(func: callable) -> callable:
     """
     Decorator tracking invocation frequency on wrapper.calls.
     """
-    # TODO: Implement count_calls decorator
-    pass
+    def wrapper(*args, **kwargs):
+        wrapper.calls += 1
+        return func(*args, **kwargs)
+    wrapper.calls = 0
+    return wrapper
