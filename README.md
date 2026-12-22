@@ -1,32 +1,27 @@
-# Python Dojo 🥋
+# Python Dojo
 
-> **The Deliberate Practice Arena for Python Fluency, Algorithms, & Internals.**
+## Overview
 
-Welcome to the **Python Dojo**. This repository is engineered for deliberate, rigorous mastery of Python's most foundational and frequently misunderstood concepts.
+Python Dojo is a hands-on curriculum for Python fluency, algorithms, and language internals. It combines 80 drills across four modules with worked solutions and a final capstone assessment.
 
-Rather than memorizing syntax or relying on high-level standard library shortcuts, this curriculum builds deep intuition by taking you under the hood of:
-- **Recursion & Call Stacks**
-- **Big O Complexity & Growth Analysis**
-- **Hashing & Hash Maps from Scratch**
-- **Closures & Decorators**
-
----
-
-## 🗺️ Curriculum Roadmap
+## Curriculum
 
 | Module | Topic | Core Focus | Drills |
 | :--- | :--- | :--- | :--- |
-| **`01-recursion`** | Recursion & The Call Stack | Base cases, frames, tree recursion, backtracking, memoization | 20 Drills |
-| **`02-big-o-complexity`** | Algorithmic Complexity | Time & auxiliary space, loop growth, amortized cost, trade-offs | 20 Drills |
-| **`03-hashing-and-hashmaps`** | Hash Maps Under the Hood | Hash functions, modulo slots, separate chaining, collision handling | 20 Drills |
-| **`04-decorators-and-closures`** | Decorators & Closures | First-class functions, decoration time vs call time, wrappers, state | 20 Drills |
-| **`05-elite-challenge-arena`** | The Boss Assessment | The complete 100-mark test covering all four pillars under exam constraints | Capstone |
+| [`01-recursion`](01-recursion/README.md) | Recursion & the call stack | Base cases, frames, tree recursion, backtracking, memoization | 20 drills |
+| [`02-big-o-complexity`](02-big-o-complexity/README.md) | Algorithmic complexity | Time and auxiliary space, loop growth, amortized cost, trade-offs | 20 drills |
+| [`03-hashing-and-hashmaps`](03-hashing-and-hashmaps/README.md) | Hash maps under the hood | Hash functions, modulo slots, separate chaining, collision handling | 20 drills |
+| [`04-decorators-and-closures`](04-decorators-and-closures/README.md) | Decorators & closures | First-class functions, decoration time vs. call time, wrappers, state | 20 drills |
+| [`05-elite-challenge-arena`](05-elite-challenge-arena/README.md) | Final assessment | A 100-mark assessment on all four topics, with coding and written questions | Capstone |
 
----
+## Tech Stack
 
-## 🥋 How to Train
+- Python 3 and standard-library `unittest`
+- No external packages required
 
-Every drill across every module is organized for deliberate practice:
+## How to Practice
+
+Each module follows this layout:
 
 ```text
 module-name/
@@ -42,20 +37,22 @@ module-name/
         └── explanation.md         <-- Deep dive into time, space & alternate approaches
 ```
 
-### 3-Step Training Workflow:
+1. **Read and trace.** Start with the module guide, then read the drill's `README.md`. Trace the logic before coding; for recursion, draw the calls and return values.
+2. **Implement.** Write your answer in `exercise.py`. Follow the drill's restrictions on shortcuts such as `dict`, `set`, `sum()`, or `sorted()`, and check applicable edge cases such as zero, negative numbers, or empty inputs.
+3. **Test and compare.** Run `test_exercise.py` from inside the drill directory. For example, from the repository root:
 
-1. **Read & Trace**: Read the drill's `README.md`. Trace your logic on paper or in comments before writing code.
-2. **Implement**: Open `exercise.py` and write your implementation. Do not use forbidden shortcuts!
-3. **Verify with Tests**: Run the unit test suite:
-   ```bash
-   python test_exercise.py
-   ```
-   When all tests pass, check your solution against the master guide in `solutions/` to compare style, time complexity, and edge case resilience.
+```bash
+(cd 01-recursion/drills/01-countdown-sum && python3 test_exercise.py)
+```
 
----
+Tests can fail on unfinished exercises. Once yours pass, compare your implementation with the matching `solutions/` entry for style, complexity, and edge cases.
 
-## ⚡ The Dojo Golden Rules
-1. **No Magic**: When a drill asks you to implement a data structure or algorithm, standard library cheats (`dict`, `set`, `sum()`, `sorted()`) are strictly forbidden.
-2. **Edge Cases First**: Always account for zero, negative numbers, empty collections, single elements, and large inputs.
-3. **Trace Before Running**: If you cannot trace where a return value goes in the call stack, do not guess—draw the stack frames.
-# python_dojo
+After the four modules, follow the [capstone instructions](05-elite-challenge-arena/README.md). Complete both the coding and written questions, then run the automated checks for the coding tasks:
+
+```bash
+(cd 05-elite-challenge-arena && python3 test_assessment.py)
+```
+
+## Why This Project Exists
+
+Writing these algorithms and data structures yourself helps you explain what Python is doing: how calls unwind, how time and space costs grow, how hash tables handle collisions, and how closures retain state.
